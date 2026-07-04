@@ -6,11 +6,11 @@ Status: Prototype
 
 ## Purpose
 
-Paprika Recipe Generator converts photographs, scanned recipes, OCR text, Markdown, or manually entered recipes into native Paprika `.paprikarecipes` files.
+PaprikaForge is an open-source Python toolkit for reading, modifying, and generating native Paprika Recipe Manager (`.paprikarecipes`) files.
 
-The objective is to allow one-step import into Paprika Recipe Manager without manual copy/paste.
+It was created to automate the conversion of photographs, OCR, web recipes, Markdown, and other recipe formats into fully importable Paprika recipes without manual copy-and-paste.
 
-The project should preserve Paprika compatibility while allowing automated recipe cleanup and enhancement.
+PaprikaForge preserves the internal metadata required by Paprika while allowing recipes, photographs, and other content to be programmatically edited.
 
 ---
 
