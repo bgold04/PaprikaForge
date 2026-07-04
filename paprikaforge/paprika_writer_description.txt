@@ -1,0 +1,17 @@
+Recipe
+
+↓
+
+Paprika JSON
+
+↓
+
+gzip
+
+↓
+
+zip
+
+↓
+
+paprikarecipes

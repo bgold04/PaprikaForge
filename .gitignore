@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# Temporary files
+*.swp
+*.bak
+
+# Test outputs
+*.log
+
+# Python packaging
+dist/
+build/
+*.egg-info/
+
+# Local recipe exports (keep examples only)
+scratch/
