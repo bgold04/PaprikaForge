@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paprikaforge"
+version = "0.1.0"
+description = "Tools for reading, modifying, and generating native Paprika Recipe Manager files."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "Pillow>=10.0.0",
+]
+
+[project.scripts]
+paprikaforge = "paprikaforge.paprika_cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["paprikaforge*"]
