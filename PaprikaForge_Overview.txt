@@ -1,0 +1,18 @@
+Capture recipe → OCR → Parse → Review → Export to Paprika
+
+
+PaprikaForge
+├── Models
+│   └── Recipe.swift
+├── Views
+│   ├── HomeView.swift
+│   ├── CameraView.swift
+│   ├── OCRReviewView.swift
+│   └── ExportView.swift
+├── Services
+│   ├── CameraService.swift
+│   ├── OCRService.swift
+│   ├── RecipeParser.swift
+│   └── PaprikaExporter.swift
+├── Utilities
+└── Resources

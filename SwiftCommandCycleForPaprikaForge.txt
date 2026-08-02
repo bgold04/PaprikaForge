@@ -1,0 +1,18 @@
+xcodebuild \
+  -project PaprikaForge.xcodeproj \
+  -scheme PaprikaForge \
+  -configuration Debug \
+  -destination 'generic/platform=iOS' \
+  -allowProvisioningUpdates \
+  build
+  
+  
+xcrun devicectl device install app \
+  --device "Bert Gold’s iPad" \
+  ~/Library/Developer/Xcode/DerivedData/PaprikaForge-avrjgmluwnxcdrgzuajmmspjrgxo/Build/Products/Debug-iphoneos/PaprikaForge.app
+  
+
+
+xcrun devicectl device process launch \
+  --device "Bert Gold’s iPad" \
+  com.bgold.PaprikaForge 

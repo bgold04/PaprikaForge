@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		4C75F593301E77B5001A4E51 /* DocumentScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C75F592301E77B5001A4E51 /* DocumentScannerView.swift */; };
+		4C75F594301E77B5001A4E51 /* DocumentScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C75F592301E77B5001A4E51 /* DocumentScannerView.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		4C75F574301E41B5001A4E51 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,6 +32,7 @@
 		4C75F566301E41B5001A4E51 /* PaprikaForge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PaprikaForge.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4C75F573301E41B5001A4E51 /* PaprikaForgeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PaprikaForgeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4C75F57D301E41B5001A4E51 /* PaprikaForgeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PaprikaForgeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4C75F592301E77B5001A4E51 /* DocumentScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentScannerView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -75,7 +81,8 @@
 		4C75F55D301E41B5001A4E51 = {
 			isa = PBXGroup;
 			children = (
-				4C75F568301E41B5001A4E51 /* PaprikaForge */,
+				4C75F592301E77B5001A4E51 /* DocumentScannerView.swift */,
+				4C75F590301E741B001A4E51 /* Views */,
 				4C75F576301E41B5001A4E51 /* PaprikaForgeTests */,
 				4C75F580301E41B5001A4E51 /* PaprikaForgeUITests */,
 				4C75F567301E41B5001A4E51 /* Products */,
@@ -90,6 +97,14 @@
 				4C75F57D301E41B5001A4E51 /* PaprikaForgeUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		4C75F590301E741B001A4E51 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				4C75F568301E41B5001A4E51 /* PaprikaForge */,
+			);
+			path = Views;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -236,6 +251,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4C75F594301E77B5001A4E51 /* DocumentScannerView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -243,6 +259,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4C75F593301E77B5001A4E51 /* DocumentScannerView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -398,6 +415,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "PaprikaForge uses the camera to scan printed recipes.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -442,6 +460,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "PaprikaForge uses the camera to scan printed recipes.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -481,6 +500,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 6Q9Q2K447B;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "PaprikaForge uses the camera to scan printed recipes.";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
 				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				MARKETING_VERSION = 1.0;
@@ -507,6 +527,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 6Q9Q2K447B;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "PaprikaForge uses the camera to scan printed recipes.";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
 				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				MARKETING_VERSION = 1.0;
@@ -532,6 +553,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 6Q9Q2K447B;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "PaprikaForge uses the camera to scan printed recipes.";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
 				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				MARKETING_VERSION = 1.0;
@@ -557,6 +579,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 6Q9Q2K447B;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "PaprikaForge uses the camera to scan printed recipes.";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
 				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				MARKETING_VERSION = 1.0;
