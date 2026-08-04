@@ -17,11 +17,28 @@ xcodebuild \
   build
 
 echo
+echo "===== Locating app ====="
+
+APP_PATH="$(find "$HOME/Library/Developer/Xcode/DerivedData" \
+  -path '*/Build/Products/Debug-iphoneos/PaprikaForge.app' \
+  -type d \
+  -print \
+  -quit)"
+
+if [ -z "$APP_PATH" ]; then
+  echo "ERROR: PaprikaForge.app was not found."
+  exit 1
+fi
+
+echo "Using:"
+echo "$APP_PATH"
+
+echo
 echo "===== Installing ====="
 
 xcrun devicectl device install app \
   --device "Bert Gold’s iPad" \
-  ~/Library/Developer/Xcode/DerivedData/PaprikaForge-avrjgmluwnxcdrgzuajmmspjrgxo/Build/Products/Debug-iphoneos/PaprikaForge.app
+  "$APP_PATH"
 
 echo
 echo "===== Launching ====="
