@@ -58,16 +58,22 @@ struct ContentView: View {
     private var emptyState: some View {
         VStack(spacing: 30) {
             Spacer()
+
             Image(systemName: "doc.viewfinder")
                 .font(.system(size: 90))
                 .foregroundStyle(.orange)
+
             VStack(spacing: 8) {
-                Text("PaprikaForge").font(.largeTitle).fontWeight(.bold)
+                Text("PaprikaForge")
+                    .font(.largeTitle)
+                    .fontWeight(.bold)
+
                 Text("Scan printed recipes and prepare them for Paprika.")
                     .font(.title3)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             }
+
             Button {
                 showingScanner = true
             } label: {
@@ -80,15 +86,23 @@ struct ContentView: View {
             .buttonStyle(.borderedProminent)
             .tint(.orange)
             .padding(.horizontal, 40)
+
             Spacer()
-            Text("Version 0.4").font(.footnote).foregroundStyle(.secondary)
+
+            Text("Version 0.5")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
         }
     }
 
     private var scannedRecipeView: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text(scannedImages.count == 1 ? "1 scanned page" : "\(scannedImages.count) scanned pages")
-                .font(.headline)
+            Text(
+                scannedImages.count == 1
+                ? "1 scanned page"
+                : "\(scannedImages.count) scanned pages"
+            )
+            .font(.headline)
 
             ScrollView(.horizontal) {
                 HStack(spacing: 12) {
@@ -105,22 +119,34 @@ struct ContentView: View {
             }
 
             Divider()
+
             HStack {
-                Text("Recognized Text").font(.title2).fontWeight(.semibold)
+                Text("Recognized Text")
+                    .font(.title2)
+                    .fontWeight(.semibold)
+
                 Spacer()
-                if isRecognizingText { ProgressView() }
+
+                if isRecognizingText {
+                    ProgressView()
+                }
             }
 
             if isRecognizingText && recognizedText.isEmpty {
                 Spacer()
+
                 HStack {
                     Spacer()
+
                     VStack(spacing: 12) {
                         ProgressView()
-                        Text("Reading recipe...").foregroundStyle(.secondary)
+                        Text("Reading recipe...")
+                            .foregroundStyle(.secondary)
                     }
+
                     Spacer()
                 }
+
                 Spacer()
             } else {
                 TextEditor(text: $recognizedText)
@@ -138,16 +164,28 @@ struct ContentView: View {
                 parsedRecipe = RecipeParser().parse(recognizedText)
                 showingRecipeReview = true
             } label: {
-                Label("Structure Recipe", systemImage: "list.bullet.rectangle")
-                    .frame(maxWidth: .infinity)
+                Label(
+                    "Structure Recipe",
+                    systemImage: "list.bullet.rectangle"
+                )
+                .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
             .tint(.orange)
-            .disabled(isRecognizingText || recognizedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            .disabled(
+                isRecognizingText ||
+                recognizedText
+                    .trimmingCharacters(in: .whitespacesAndNewlines)
+                    .isEmpty
+            )
 
             HStack {
-                Button("Start Over", role: .destructive) { resetRecipe() }
+                Button("Start Over", role: .destructive) {
+                    resetRecipe()
+                }
+
                 Spacer()
+
                 Button {
                     Task { await performOCR() }
                 } label: {
@@ -161,13 +199,17 @@ struct ContentView: View {
     @MainActor
     private func performOCR() async {
         guard !scannedImages.isEmpty else { return }
+
         isRecognizingText = true
         recognitionError = nil
+
         do {
-            recognizedText = try await RecipeOCRService.recognizeText(in: scannedImages)
+            recognizedText =
+                try await RecipeOCRService.recognizeText(in: scannedImages)
         } catch {
             recognitionError = error.localizedDescription
         }
+
         isRecognizingText = false
     }
 
@@ -184,6 +226,9 @@ struct ContentView: View {
 private struct RecipeReviewView: View {
     @Binding var recipe: ParsedRecipe
 
+    @State private var exportedURL: URL?
+    @State private var exportError: String?
+
     var body: some View {
         Form {
             Section("Recipe") {
@@ -194,20 +239,52 @@ private struct RecipeReviewView: View {
                 TextField("Total time", text: $recipe.totalTime)
                 TextField("Source", text: $recipe.source)
             }
+
             Section("Description") {
-                TextEditor(text: $recipe.description).frame(minHeight: 100)
+                TextEditor(text: $recipe.description)
+                    .frame(minHeight: 100)
             }
+
             Section("Ingredients") {
                 TextEditor(text: $recipe.ingredients)
                     .font(.body.monospaced())
                     .frame(minHeight: 240)
             }
+
             Section("Directions") {
-                TextEditor(text: $recipe.directions).frame(minHeight: 300)
+                TextEditor(text: $recipe.directions)
+                    .frame(minHeight: 300)
             }
+
             Section("Notes") {
-                TextEditor(text: $recipe.notes).frame(minHeight: 140)
+                TextEditor(text: $recipe.notes)
+                    .frame(minHeight: 140)
             }
+
+            Section("Paprika") {
+                Button {
+                    createPaprikaFile()
+                } label: {
+                    Label(
+                        "Create Paprika Import",
+                        systemImage: "shippingbox.fill"
+                    )
+                }
+
+                if let exportedURL {
+                    ShareLink(item: exportedURL) {
+                        Label(
+                            "Share / Open in Paprika",
+                            systemImage: "square.and.arrow.up"
+                        )
+                    }
+
+                    Text(exportedURL.lastPathComponent)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+
             Section {
                 DisclosureGroup("Original OCR Text") {
                     TextEditor(text: $recipe.rawText)
@@ -216,8 +293,34 @@ private struct RecipeReviewView: View {
                 }
             }
         }
-        .navigationTitle(recipe.name.isEmpty ? "Review Recipe" : recipe.name)
+        .navigationTitle(
+            recipe.name.isEmpty ? "Review Recipe" : recipe.name
+        )
         .navigationBarTitleDisplayMode(.inline)
+        .alert(
+            "Paprika Export Failed",
+            isPresented: Binding(
+                get: { exportError != nil },
+                set: { if !$0 { exportError = nil } }
+            )
+        ) {
+            Button("OK", role: .cancel) {
+                exportError = nil
+            }
+        } message: {
+            Text(exportError ?? "An unknown error occurred.")
+        }
+    }
+
+    private func createPaprikaFile() {
+        exportedURL = nil
+        exportError = nil
+
+        do {
+            exportedURL = try PaprikaExporter.export(recipe)
+        } catch {
+            exportError = error.localizedDescription
+        }
     }
 }
 
